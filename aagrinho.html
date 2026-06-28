@@ -1,0 +1,640 @@
+<!DOCTYPE html> 
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroForte — Projeto Agrinho 2026. Explorando o futuro sustentável do agronegócio brasileiro com tecnologia e meio ambiente.">
+  <title>AgroForte — Agrinho 2026</title>
+  <link rel="stylesheet" href="agrinho.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<!-- ── Accessibility toolbar ───────────────────────────────── -->
+<div class="a11y-bar" role="toolbar" aria-label="Acessibilidade">
+  <button class="a11y-btn" id="contrast-btn" onclick="toggleContrast()" title="Alto contraste" aria-label="Alternar alto contraste">◑</button>
+  <button class="a11y-btn" onclick="changeFontSize(2)"  title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+  <button class="a11y-btn" onclick="changeFontSize(-2)" title="Diminuir fonte" aria-label="Diminuir fonte">A-</button>
+</div>
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Menu principal">
+  <div class="container navbar-inner">
+    <a class="logo" href="#inicio" aria-label="AgroVerde – ir ao início">
+      <div class="logo-icon" aria-hidden="true">🌿</div>
+      AgroVerde
+    </a>
+
+    <div class="nav-links" role="list">
+      <a href="#ambiente" role="listitem">Ambiente</a>
+      <a href="#tecnologias" role="listitem">Tecnologias</a>
+      <a href="#dashboard" role="listitem">Dashboard</a>
+      <a href="#galeria" role="listitem">Galeria</a>
+      <a href="#quiz" role="listitem">Quiz</a>
+      <a href="#simulador" role="listitem">Simulador</a>
+      <a href="#calculadora" role="listitem">Calculadora</a>
+      <a href="#futuro" role="listitem">2050</a>
+      <a href="#curiosidades" role="listitem">Curiosidades</a>
+    </div>
+
+    <div class="nav-controls">
+      <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">🌙</button>
+      <button class="icon-btn hamburger" id="menu-open" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu mobile">
+  <button class="mobile-menu-close" id="menu-close" aria-label="Fechar menu">✕</button>
+  <a href="#ambiente">🌿 Meio Ambiente</a>
+  <a href="#tecnologias">🛰️ Tecnologias</a>
+  <a href="#dashboard">📊 Dashboard</a>
+  <a href="#galeria">🖼️ Galeria</a>
+  <a href="#quiz">🧠 Quiz</a>
+  <a href="#simulador">🚜 Simulador</a>
+  <a href="#calculadora">🌱 Calculadora</a>
+  <a href="#futuro">🚀 Agro 2050</a>
+  <a href="#curiosidades">💡 Curiosidades</a>
+  <a href="#certificado">🏅 Certificado</a>
+  <a href="#contato">✉️ Contato</a>
+</div>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">🌿 Agrinho 2026</div>
+      <h1>O Futuro do Campo é <span>Verde e Tecnológico</span></h1>
+      <p class="hero-lead">
+        Descubra como a tecnologia e a sustentabilidade estão transformando o agronegócio brasileiro em referência mundial.
+      </p>
+      <blockquote class="hero-quote" id="hero-quote" aria-live="polite">
+        A terra cuida de nós, cuide da terra.
+      </blockquote>
+      <div class="hero-actions">
+        <a href="#quiz" class="btn btn-primary">🧠 Faça o Quiz</a>
+        <a href="#simulador" class="btn btn-outline">🚜 Simular Fazenda</a>
+      </div>
+    </div>
+
+    <div class="hero-visual float">
+      <div class="stats-grid">
+        <div class="stat-card fade-in-up">
+          <div class="stat-icon">🌾</div>
+          <div class="stat-number">
+            <span data-counter data-target="75" data-suffix="M">0</span>
+          </div>
+          <div class="stat-label">Hectares de área agrícola</div>
+        </div>
+        <div class="stat-card fade-in-up">
+          <div class="stat-icon">🌿</div>
+          <div class="stat-number">
+            <span data-counter data-target="87" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Soja produzida sustentavelmente</div>
+        </div>
+        <div class="stat-card fade-in-up">
+          <div class="stat-icon">🌳</div>
+          <div class="stat-number">
+            <span data-counter data-target="1.2" data-suffix="Gt" data-decimals="1">0</span>
+          </div>
+          <div class="stat-label">CO₂ sequestrado pelas florestas</div>
+        </div>
+        <div class="stat-card fade-in-up">
+          <div class="stat-icon">🧪</div>
+          <div class="stat-number">
+            <span data-counter data-target="45" data-suffix="%">0</span>
+          </div>
+          <div class="stat-label">Redução no uso de agroquímicos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Meio Ambiente ────────────────────────────────────────── -->
+<section class="section section-alt" id="ambiente">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Meio Ambiente</span>
+      <h2>Preservando o Planeta, Produzindo com Responsabilidade</h2>
+      <p>O agro brasileiro lidera em práticas ambientais, protegendo biomas únicos enquanto alimenta o mundo.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card fade-in-up">
+        <div class="card-icon">📜</div>
+        <h3>Código Florestal</h3>
+        <p>Lei 12.651/2012 exige Reservas Legais e APPs, garantindo a proteção de nascentes, encostas e vegetação nativa nas propriedades rurais.</p>
+        <div class="card-tags"><span class="tag">RL</span><span class="tag">APP</span><span class="tag">Legislação</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">💧</div>
+        <h3>Gestão Hídrica</h3>
+        <p>Técnicas como irrigação por gotejamento e sensores de umidade reduzem o consumo de água em até 60%, garantindo água para as próximas gerações.</p>
+        <div class="card-tags"><span class="tag">Gotejamento</span><span class="tag">IoT</span><span class="tag">Aquíferos</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">🌍</div>
+        <h3>Solo Vivo</h3>
+        <p>O plantio direto e o uso de bioinsumos mantêm a microbiota do solo, sequestram carbono e aumentam a produtividade sem degradação.</p>
+        <div class="card-tags"><span class="tag">Plantio Direto</span><span class="tag">Carbono</span><span class="tag">Bioinsumos</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">🦋</div>
+        <h3>Biodiversidade</h3>
+        <p>Sistemas ILPF e corredores ecológicos integram produção e natureza, protegendo polinizadores essenciais e aumentando a resiliência do ecossistema.</p>
+        <div class="card-tags"><span class="tag">ILPF</span><span class="tag">Polinizadores</span><span class="tag">Corredores</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">♻️</div>
+        <h3>Economia Circular</h3>
+        <p>Biodigestores transformam resíduos em biogás e biofertilizante. Embalagens de agroquímicos são coletadas e recicladas via sistema PARA.</p>
+        <div class="card-tags"><span class="tag">Biogás</span><span class="tag">PARA</span><span class="tag">Biofertilizante</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">🏆</div>
+        <h3>Certificações Verdes</h3>
+        <p>Rainforest Alliance, USDA Organic e Bonsucro garantem padrões de sustentabilidade reconhecidos no mercado internacional premium.</p>
+        <div class="card-tags"><span class="tag">Rainforest</span><span class="tag">Orgânico</span><span class="tag">Exportação</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Tecnologias ──────────────────────────────────────────── -->
+<section class="section" id="tecnologias">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Inovação</span>
+      <h2>Tecnologias que Transformam o Campo</h2>
+      <p>Da inteligência artificial ao IoT, o agro brasileiro abraça a revolução tecnológica sem abandonar o cuidado com a terra.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card fade-in-up">
+        <div class="card-icon">📡</div>
+        <h3>Agricultura de Precisão</h3>
+        <p>GPS RTK, mapas NDVI e SIG permitem aplicação variável de insumos, aumentando até 30% a eficiência e reduzindo desperdícios.</p>
+        <div class="card-tags"><span class="tag">GPS RTK</span><span class="tag">NDVI</span><span class="tag">SIG</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">📶</div>
+        <h3>Sensores Inteligentes</h3>
+        <p>Redes IoT com LoRa monitoram temperatura, umidade e pH do solo em tempo real, enviando alertas e automatizando irrigação.</p>
+        <div class="card-tags"><span class="tag">IoT</span><span class="tag">LoRa</span><span class="tag">Big Data</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">🚁</div>
+        <h3>Drones Agrícolas</h3>
+        <p>VANTs multiespectrais mapeiam plantações e aplicam defensivos com precisão milimétrica, reduzindo até 40% o uso de insumos.</p>
+        <div class="card-tags"><span class="tag">VANT</span><span class="tag">Multispectral</span><span class="tag">IA</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">☀️</div>
+        <h3>Energia Solar</h3>
+        <p>Painéis fotovoltaicos e agrivoltaicos geram energia limpa para a propriedade e excedentes podem ser injetados na rede elétrica.</p>
+        <div class="card-tags"><span class="tag">Fotovoltaico</span><span class="tag">Agrivoltaico</span><span class="tag">Rede</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">💧</div>
+        <h3>Irrigação Inteligente</h3>
+        <p>Gotejamento subsuperficial com IA analisa previsões climáticas e necessidade das plantas para irrigar somente o necessário.</p>
+        <div class="card-tags"><span class="tag">Gotejamento</span><span class="tag">IA</span><span class="tag">60% economia</span></div>
+      </div>
+      <div class="card fade-in-up">
+        <div class="card-icon">🤖</div>
+        <h3>Robótica e IA</h3>
+        <p>Robôs colhedores, visão computacional para diagnóstico de doenças e machine learning para previsão de safra revolucionam o campo.</p>
+        <div class="card-tags"><span class="tag">Machine Learning</span><span class="tag">Visão Computacional</span><span class="tag">Colheita</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Dashboard ────────────────────────────────────────────── -->
+<section class="section section-alt" id="dashboard">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Dashboard</span>
+      <h2>Agro em Números</h2>
+      <p>Indicadores em tempo real do impacto positivo do agronegócio sustentável brasileiro.</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-card water fade-in-up">
+        <div class="dash-icon">💧</div>
+        <div class="dash-value" id="dash-water" data-target="2847" data-decimals="0">0</div>
+        <div class="dash-unit">bilhões m³</div>
+        <div class="dash-label">Água Preservada</div>
+        <span class="dash-trend up" id="trend-water">+3.2% este ano</span>
+      </div>
+      <div class="dash-card carbon fade-in-up">
+        <div class="dash-icon">🌿</div>
+        <div class="dash-value" id="dash-carbon" data-target="1.2" data-decimals="1">0</div>
+        <div class="dash-unit">Gt CO₂/ano</div>
+        <div class="dash-label">Carbono Sequestrado</div>
+        <span class="dash-trend up" id="trend-carbon">-8% vs 2020</span>
+      </div>
+      <div class="dash-card trees fade-in-up">
+        <div class="dash-icon">🌳</div>
+        <div class="dash-value" id="dash-trees" data-target="4.1" data-decimals="1">0</div>
+        <div class="dash-unit">bilhões de árvores</div>
+        <div class="dash-label">Árvores Preservadas</div>
+        <span class="dash-trend up" id="trend-trees">+12% desde 2018</span>
+      </div>
+      <div class="dash-card production fade-in-up">
+        <div class="dash-icon">🌾</div>
+        <div class="dash-value" id="dash-production" data-target="321" data-decimals="0">0</div>
+        <div class="dash-unit">milhões de toneladas</div>
+        <div class="dash-label">Produção de Grãos</div>
+        <span class="dash-trend up" id="trend-production">+5.8% esta safra</span>
+      </div>
+    </div>
+
+    <!-- Benefits strip -->
+    <div class="grid-2 fade-in-up" style="margin-top:2rem">
+      <div class="card">
+        <div class="card-icon">🌊</div>
+        <h3>Conservação Hídrica</h3>
+        <p>APPs ao longo de rios e nascentes garantem água limpa para 200 milhões de brasileiros e ecossistemas aquáticos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Produção x Desmatamento</h3>
+        <p>O Brasil triplicou sua produção agrícola nos últimos 30 anos sem ampliar a área desmatada, com ganhos de intensificação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Galeria ───────────────────────────────────────────────── -->
+<section class="section" id="galeria">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Galeria</span>
+      <h2>O Campo em Imagens</h2>
+      <p>Registros do agronegócio sustentável brasileiro — da lavoura à floresta.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-1">🌾</div>
+        <div class="gallery-overlay">
+          <h4>Lavoura Sustentável</h4>
+          <p>Soja ao amanhecer com plantio direto</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-2">🚁</div>
+        <div class="gallery-overlay">
+          <h4>Tecnologia no Campo</h4>
+          <p>Drone mapeando lavoura de milho</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-3">☀️</div>
+        <div class="gallery-overlay">
+          <h4>Energia Limpa</h4>
+          <p>Painéis solares em fazenda do Cerrado</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-4">💧</div>
+        <div class="gallery-overlay">
+          <h4>Irrigação Eficiente</h4>
+          <p>Gotejamento em horta orgânica</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-5">🌿</div>
+        <div class="gallery-overlay">
+          <h4>Preservação Hídrica</h4>
+          <p>Mata ciliar protegendo nascente</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in-up">
+        <div class="gallery-placeholder gal-6">🚜</div>
+        <div class="gallery-overlay">
+          <h4>Colheita Inteligente</h4>
+          <p>Colheitadeira guiada por GPS RTK</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Quiz ─────────────────────────────────────────────────── -->
+<section class="section section-alt" id="quiz">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Quiz</span>
+      <h2>Teste seus Conhecimentos</h2>
+      <p>12 perguntas sobre sustentabilidade e tecnologia no agronegócio. Ganhe sua medalha!</p>
+    </div>
+
+    <div class="quiz-wrapper fade-in-up">
+      <!-- Start screen -->
+      <div id="quiz-start" style="text-align:center;padding:1.5rem 0">
+        <div style="font-size:3.5rem;margin-bottom:1rem">🌾</div>
+        <h3 style="margin-bottom:.8rem">Pronto para o desafio?</h3>
+        <p style="margin-bottom:1.5rem">12 perguntas sobre agronegócio sustentável. Responda e conquiste sua medalha!</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+          <span class="tag">🥇 Ouro: 80%+</span>
+          <span class="tag">🥈 Prata: 60%+</span>
+          <span class="tag">🥉 Bronze: 40%+</span>
+        </div>
+        <button class="btn btn-primary" id="quiz-start-btn">🚀 Iniciar Quiz</button>
+      </div>
+
+      <!-- Question area -->
+      <div id="quiz-question-area" style="display:none">
+        <div class="quiz-header">
+          <span id="quiz-q-num" style="font-size:.85rem;color:var(--text-muted);font-weight:600">Pergunta 1 de 12</span>
+          <span id="quiz-score-live" style="font-size:.85rem;color:var(--accent);font-weight:700"></span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+        </div>
+        <p class="quiz-question-text" id="quiz-question"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-nav">
+          <span></span>
+          <button class="btn btn-primary" id="quiz-next" style="display:none">Próxima →</button>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="quiz-result" style="display:none">
+        <div class="quiz-result">
+          <div class="quiz-medal" id="quiz-medal">🏆</div>
+          <div class="quiz-score-text" id="quiz-score-text">0/12</div>
+          <p class="quiz-score-sub" id="quiz-score-sub">Parabéns!</p>
+          <button class="btn btn-primary" id="quiz-restart">🔄 Tentar Novamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Simulador de Fazenda ─────────────────────────────────── -->
+<section class="section" id="simulador">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Simulador</span>
+      <h2>Monte sua Fazenda Sustentável</h2>
+      <p>Escolha as práticas e veja o impacto em produção, sustentabilidade e biodiversidade.</p>
+    </div>
+
+    <div class="sim-layout">
+      <div>
+        <div id="sim-practices" class="sim-practices"></div>
+        <div style="margin-top:1rem">
+          <button class="btn btn-outline" id="sim-reset">↺ Reiniciar Simulação</button>
+        </div>
+      </div>
+
+      <div class="sim-panel fade-in-up">
+        <h3 style="text-align:center;margin-bottom:1rem">Índice da Fazenda</h3>
+        <div class="sim-score-circle" id="sim-circle">
+          <div class="sim-score-circle-inner">
+            <span class="sim-score-num" id="sim-score">0%</span>
+            <span class="sim-score-unit">geral</span>
+          </div>
+        </div>
+
+        <div class="sim-meters">
+          <div>
+            <div class="sim-meter-label">
+              <span>🌾 Produção</span>
+              <span id="sim-prod-val">0%</span>
+            </div>
+            <div class="sim-meter-bar">
+              <div class="sim-meter-fill prod" id="sim-prod-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sim-meter-label">
+              <span>🌿 Sustentabilidade</span>
+              <span id="sim-sust-val">0%</span>
+            </div>
+            <div class="sim-meter-bar">
+              <div class="sim-meter-fill sust" id="sim-sust-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sim-meter-label">
+              <span>🦋 Biodiversidade</span>
+              <span id="sim-bio-val">0%</span>
+            </div>
+            <div class="sim-meter-bar">
+              <div class="sim-meter-fill bio" id="sim-bio-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="sim-feedback" id="sim-feedback">Selecione práticas para ver o impacto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Calculadora Ambiental ────────────────────────────────── -->
+<section class="section section-alt" id="calculadora">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Calculadora</span>
+      <h2>Calculadora Ambiental</h2>
+      <p>Calcule o impacto positivo das suas práticas sustentáveis no meio ambiente.</p>
+    </div>
+
+    <div class="calc-wrapper fade-in-up">
+      <div class="calc-inputs">
+        <div class="form-group">
+          <label for="calc-trees">🌳 Árvores Plantadas</label>
+          <input type="number" id="calc-trees" min="0" placeholder="ex: 500">
+          <span class="hint">≈ 22 kg CO₂/árvore/ano</span>
+        </div>
+        <div class="form-group">
+          <label for="calc-area">🏞️ Área Preservada (ha)</label>
+          <input type="number" id="calc-area" min="0" placeholder="ex: 10">
+          <span class="hint">≈ 5,5 t CO₂/ha/ano</span>
+        </div>
+        <div class="form-group">
+          <label for="calc-water">💧 Água Economizada (m³/ano)</label>
+          <input type="number" id="calc-water" min="0" placeholder="ex: 1000">
+          <span class="hint">Irrigação eficiente vs. convencional</span>
+        </div>
+        <div class="form-group">
+          <label for="calc-energy">☀️ Energia Solar Gerada (kWh/ano)</label>
+          <input type="number" id="calc-energy" min="0" placeholder="ex: 5000">
+          <span class="hint">≈ 0,5 kg CO₂ evitado/kWh</span>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="calc-btn">🔬 Calcular Impacto Ambiental</button>
+
+      <div class="calc-results">
+        <div class="calc-result-card">
+          <div class="calc-result-icon">🌳</div>
+          <div class="calc-result-value" id="res-co2-trees">—</div>
+          <div class="calc-result-label">CO₂ por Árvores</div>
+        </div>
+        <div class="calc-result-card">
+          <div class="calc-result-icon">🏞️</div>
+          <div class="calc-result-value" id="res-co2-area">—</div>
+          <div class="calc-result-label">CO₂ por Área</div>
+        </div>
+        <div class="calc-result-card">
+          <div class="calc-result-icon">💧</div>
+          <div class="calc-result-value" id="res-water">—</div>
+          <div class="calc-result-label">Água Preservada</div>
+        </div>
+        <div class="calc-result-card">
+          <div class="calc-result-icon">☀️</div>
+          <div class="calc-result-value" id="res-energy">—</div>
+          <div class="calc-result-label">CO₂ evitado (Solar)</div>
+        </div>
+        <div class="calc-result-card" style="grid-column:1/-1;background:var(--green-100)">
+          <div class="calc-result-icon">🌍</div>
+          <div class="calc-result-value" id="res-total" style="font-size:2rem">—</div>
+          <div class="calc-result-label">Total CO₂ Evitado / Sequestrado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Como será o Agro em 2050 ─────────────────────────────── -->
+<section class="section section-dark" id="futuro">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge" style="background:rgba(255,255,255,.15);color:#d8f3dc">Visão de Futuro</span>
+      <h2>Como Será o Agro em 2050</h2>
+      <p>Projeções baseadas em tendências tecnológicas e ambientais para o agronegócio do futuro.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="future-timeline fade-in-up">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2026 – 2030</div>
+          <div class="timeline-title">IA Generalizada nas Lavouras</div>
+          <div class="timeline-desc">Todos os tratores e colheitadeiras serão autônomos. A IA diagnosticará doenças antes dos sintomas visíveis, reduzindo perdas em 80%.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2030 – 2035</div>
+          <div class="timeline-title">Fazendas Carbono-Neutras</div>
+          <div class="timeline-desc">50% das propriedades serão autossuficientes em energia renovável, e o crédito de carbono será a segunda maior receita do produtor rural.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2035 – 2042</div>
+          <div class="timeline-title">Bioeconomia e Ingredientes do Futuro</div>
+          <div class="timeline-desc">Proteínas alternativas, fungos comestíveis e algas cultivadas no campo complementarão a produção tradicional, alimentando 10 bilhões de pessoas.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2042 – 2050</div>
+          <div class="timeline-title">Agro Digital e Biossintético</div>
+          <div class="timeline-desc">Sementes editadas por CRISPR adaptam-se a climas extremos. Fazendas verticais urbanas e rurais produzem 3× mais com 10× menos água.</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-content:start">
+        <div class="card fade-in-up" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)">
+          <div class="card-icon" style="background:rgba(255,255,255,.1);font-size:1.8rem">🤖</div>
+          <h3 style="color:#d8f3dc">Robôs Polinizadores</h3>
+          <p>Mini-robôs substituirão abelhas nas regiões mais afetadas pela crise dos polinizadores, garantindo produção de frutas e vegetais.</p>
+        </div>
+        <div class="card fade-in-up" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)">
+          <div class="card-icon" style="background:rgba(255,255,255,.1);font-size:1.8rem">🛰️</div>
+          <h3 style="color:#d8f3dc">Satélites Agrícolas</h3>
+          <p>Constelações de nanossatélites monitorarão cada metro quadrado de terra cultivada, prevenindo secas e pragas em tempo real.</p>
+        </div>
+        <div class="card fade-in-up" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)">
+          <div class="card-icon" style="background:rgba(255,255,255,.1);font-size:1.8rem">🧬</div>
+          <h3 style="color:#d8f3dc">Sementes CRISPR</h3>
+          <p>Variedades resistentes a seca, pragas e doenças, editadas com precisão genômica, sem introdução de genes externos.</p>
+        </div>
+        <div class="card fade-in-up" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)">
+          <div class="card-icon" style="background:rgba(255,255,255,.1);font-size:1.8rem">🌊</div>
+          <h3 style="color:#d8f3dc">Dessalinização Rural</h3>
+          <p>Plantas de dessalinização solar abastecem fazendas no semiárido com água do mar, tornando áridas regiões produtivas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Curiosidades ──────────────────────────────────────────── -->
+<section class="section" id="curiosidades">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <span class="badge">Sabia que…</span>
+      <h2>Curiosidades do Agronegócio</h2>
+      <p>Fatos surpreendentes sobre o campo e a sustentabilidade brasileira.</p>
+    </div>
+    <div class="curiosity-card fade-in-up">
+      <div class="curiosity-icon" id="cur-icon">🌾</div>
+      <p class="curiosity-text" id="cur-text" aria-live="polite" style="transition:opacity .3s"></p>
+      <div class="curiosity-counter" id="cur-counter">1 / 10</div>
+      <button class="btn btn-primary" id="cur-btn">💡 Próxima Curiosidade</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#inicio">
+          <div class="logo-icon">🌿</div>
+          AgroVerde
+        </a>
+        <p>Cultivando o futuro com responsabilidade e inovação — Projeto Agrinho 2026.</p>
+      </div>
+      <div>
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="#ambiente">Meio Ambiente</a></li>
+          <li><a href="#tecnologias">Tecnologias</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ferramentas</h4>
+        <ul>
+          <li><a href="#quiz">Quiz Interativo</a></li>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#certificado">Certificado</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Saiba Mais</h4>
+        <ul>
+          <li><a href="#futuro">Agro em 2050</a></li>
+          <li><a href="#curiosidades">Curiosidades</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-quote">
+      "A terra é um presente que não podemos desperdiçar. Cuide dela como ela cuida de você."
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 AgroVerde — Concurso Agrinho</span>
+      <span>Feito com 💚 e tecnologia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Back to top ───────────────────────────────────────────── -->
+<button id="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
